@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 10% 97%;
+    --foreground: 160 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 30% 10%;
+
+    --primary: 152 60% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 145 30% 92%;
+    --secondary-foreground: 152 60% 20%;
+
+    --muted: 150 15% 93%;
+    --muted-foreground: 160 10% 45%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 15% 88%;
+    --input: 150 15% 88%;
+    --ring: 152 60% 36%;
+
+    --radius: 0.75rem;
+
+    --status-pending: 38 92% 50%;
+    --status-assigned: 217 91% 60%;
+    --status-in-progress: 262 83% 58%;
+    --status-completed: 152 60% 36%;
+    --status-rejected: 0 72% 51%;
+
+    --sidebar-background: 152 40% 12%;
+    --sidebar-foreground: 150 20% 90%;
+    --sidebar-primary: 152 60% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 30% 20%;
+    --sidebar-accent-foreground: 150 20% 90%;
+    --sidebar-border: 152 25% 18%;
+    --sidebar-ring: 152 60% 50%;
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 160 20% 7%;
+    --foreground: 150 15% 92%;
+    --card: 160 20% 10%;
+    --card-foreground: 150 15% 92%;
+    --popover: 160 20% 10%;
+    --popover-foreground: 150 15% 92%;
+    --primary: 152 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 20% 15%;
+    --secondary-foreground: 150 15% 85%;
+    --muted: 160 15% 14%;
+    --muted-foreground: 150 10% 55%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 15% 18%;
+    --input: 160 15% 18%;
+    --ring: 152 60% 45%;
+    --sidebar-background: 160 25% 5%;
+    --sidebar-foreground: 150 15% 85%;
+    --sidebar-primary: 152 60% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 20% 12%;
+    --sidebar-accent-foreground: 150 15% 85%;
+    --sidebar-border: 160 15% 12%;
+    --sidebar-ring: 152 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .status-badge-pending {
+    @apply bg-[hsl(var(--status-pending)/0.15)] text-[hsl(var(--status-pending))];
+  }
+  .status-badge-assigned {
+    @apply bg-[hsl(var(--status-assigned)/0.15)] text-[hsl(var(--status-assigned))];
+  }
+  .status-badge-in-progress {
+    @apply bg-[hsl(var(--status-in-progress)/0.15)] text-[hsl(var(--status-in-progress))];
+  }
+  .status-badge-completed {
+    @apply bg-[hsl(var(--status-completed)/0.15)] text-[hsl(var(--status-completed))];
+  }
+  .status-badge-rejected {
+    @apply bg-[hsl(var(--status-rejected)/0.15)] text-[hsl(var(--status-rejected))];
+  }
+}
